@@ -52,6 +52,11 @@ let paused = false;
 let auto = params.get('auto') === '1';
 let runSeed = baseSeed;
 world.startDemo();
+// Attract mode: ?auto=1 skips the title and lets the pilot play.
+if (auto && !params.get('shot') && !params.get('simtest')) {
+  world = createWorld(baseSeed);
+  screen = 'play';
+}
 
 function startRun() {
   runSeed = params.has('seed') ? baseSeed : Math.floor(Math.random() * 1000000000) + 1;
